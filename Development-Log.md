@@ -25,7 +25,7 @@ Testing Performed:
 Entry: Obstacle Development and Debugging 
 Commit: Implement obstacle class with grid-based blocks
 
-Purpose: To create a Space Invaders obstacle made from multiple small blocks. This needs to generate correctly, appear at the right size, render on screen, and interact properly with other gameplay elements such as lasers and aliens.
+Purpose: The purpose of this entry is to document the full development journey of my obstacle system for the Space Invaders project. The obstacle is constructed using a grid of small block sprites, and must render correctly, scale properly, and interact with gameplay elements such as lasers. This log explains the original issues, the improvements I made step-by-step, and the testing carried out to refine the final design.
 
 Contains:
 * An obstacle class that loops through a 2d grid
@@ -33,47 +33,121 @@ Contains:
 * Row and column values to create a scalable size.
 * Debugging improvements to ensure the obstacle is working and does not crash the game
 
-Testing Performed:
-* Checked that the obstacle generated without crashing -> Verified by altering the code so that it no longer caused an Index Error
-* Confirmed that the blocks were visible on screen -> Verified by fixing the block class
-* Tested different values for block size and spacing -> Verified by finding the ideal scale after trial and error
-* Ensure obstacles appeared in the correct position -> verified by altering the printing coordinates
-* Verified collisions Between bullets and blocks -> verified by using Pygame's sprite collision
+# 1. Initial Code, Buggy Obstacle Implementation
 
-What Went Wrong and How I fixed it:
+My starting point was a basic obstacle system made up of a Block class and an Obstacle class.
 
-Error 1: Grid Loop Crash (Index Error)
+The initial attempt included:
+* A Block class with no Surface assigned (meaning Pygame had nothing to draw)
+* No rect for positioning or collisions
+* Hard-coded values (e.g., 3) for spacing
+* A grid loop that caused repeated Index Error crashes whenever the grid wasn’t perfectly shaped
+Evident within the commit below.
 
-* One of my first issues I encountered with my obstacle was that the game would crash consistently due to the way I looped through my grid, using my original code below
 
-<img width="891" height="307" alt="image" src="https://github.com/user-attachments/assets/e571c830-884f-421e-b9bf-52a4d8bb5eb2" />
-
-* Whilst this sporadically worked, it failed any time the grid was empty or incomplete, causing an Index Error, Meaning the obstacle wouldn't generate.
-
-<img width="212" height="105" alt="image" src="https://github.com/user-attachments/assets/ad116d1d-119a-402d-bc5c-c3b8c5ec57fe" />
-
-* To fix this , I rewrote the loop using enumerate() (For grid scanning, which therefore fixes the Index Error reliability), which processed each row and column. After implementing this change, the obstacle system, worked correctly and the game stopped crashing.
+<img width="1552" height="596" alt="image" src="https://github.com/user-attachments/assets/df6925fe-92b8-4b77-8c20-41f2d7566127" />
 
 
 
-Error 2: Block Not Rendering (Image/Rect Not Defined)
+As a result, this early version produced unreliable rendering, inconsistent behaviour, and frequent crashes.
 
-* Another issue appeared when the obstacles block failed to appear on screen. This happened because the original block wasn't properly classed and didn't refine an image or a rect. Without a surface and a rect position, Pygame had nothing to draw, therefore no block appeared.
+# 2. Added Constants
 
-<img width="639" height="183" alt="image" src="https://github.com/user-attachments/assets/fb74d5e7-e203-45f0-a08d-2d1d216a6470" />
+To begin to fix previous errors, my next commit introduced two important constants:
 
-*To fix this, I created a proper Surface for the block and added a rect using get_rect(topleft=(x, y)). Once these were properly defined, the blocks became visible and the obstacle system worked as intended.
+* CELL_SIZE → controls the width/height of each grid cell, making the obstacle scalable
+* BLOCK_COLOR → defines the fill colour of each block
+Evident within the commit below.
 
-<img width="305" height="72" alt="image" src="https://github.com/user-attachments/assets/bfc69f00-2a10-47fd-a901-3ed91e298564" />
+
+<img width="1553" height="266" alt="image" src="https://github.com/user-attachments/assets/ea950a86-e658-4f73-9b8c-ed6817b542ec" />
 
 
-Trial and Error: 
-* After fixing the core issues, I began experimenting with the numbers controlling the block size and spacing, which were originally hard-coded as * 3. I tested multiple values to see which produced the best visual result. Increasing the number made the blocks larger and easier to see, while decreasing it made them too small to notice during gameplay. Through this testing, I found a size that matched the classic Space Invaders look while fitting the proportions of my game window.
-* This experiment led me to replace many number with a CELL_SIZE constant, making the obstacle system cleaner, more scalable, and much easier to tweak in the future. When we later merged all of our individual components together as a group, this improvement made integration much smoother, as having consistent sizing and cleaner code meant my obstacle system worked seamlessly alongside everyone else’s work.
+This helped remove magic numbers and made the block behaviour cleaner and easier to manage later. Which later when combining our codes proved to be helpful as we can line them up and ensure continuity. 
 
-<img width="158" height="47" alt="image" src="https://github.com/user-attachments/assets/4cfc3374-38e8-4af7-9063-37b75e1078b2" />
+# 3. Added pygame Import
 
-<img width="220" height="100" alt="image" src="https://github.com/user-attachments/assets/8a19d47c-ff4a-4423-a6bf-70aaeaf35030" />
+To prepare for the improved rendering system, I added import pygame. I vital step I almost missed out on.
+This ensured the file had everything needed for sprite creation, surfaces, and collision functions.
+This commit mostly ensured that the module was self-contained.
+
+
+<img width="1554" height="217" alt="image" src="https://github.com/user-attachments/assets/83831c8b-9740-4d8d-978d-61acda95ba22" />
+
+
+# 4. Improved Classification of the Block
+
+In this stage, I rewrote the Block class entirely, transforming it into a fully defined Pygame sprite.
+
+Changes included:
+
+* Creating a Pygame Surface so the block is visible.
+* Filling the surface with a chosen colour.
+* Defining the rect using get_rect() to allow proper placement.
+* Removing placeholder variables and replacing them with meaningful logic.
+
+This allowed each block to be drawn correctly and collide with lasers. Evident in the Commit Below.
+
+
+<img width="1558" height="599" alt="image" src="https://github.com/user-attachments/assets/2f69ba73-c6bb-4bd7-b525-435917b4aaa8" />
+
+
+#5. Fully Defined the Grid to Create the Shape
+
+Next, I replaced the partial grid with a full, properly structured grid representing the Space Invaders obstacle shape.
+
+This grid:
+* Defines which cells should contain blocks (1)
+* Defines which cells should be empty (0)
+* Controls the overall silhouette of the obstacle
+
+Creating the grid early allowed me to visually test the obstacle structure before refining the behaviour.
+
+
+<img width="1559" height="699" alt="image" src="https://github.com/user-attachments/assets/38c5b9f0-3fac-4017-917f-9dd4598ac523" />
+
+
+#6. Completed the Obstacle Class
+
+The final obstacle code required a full rewrite of how the obstacle loops through the grid.
+
+Changes included:
+* Switching from range(len(grid[0])) to a safer double enumerate()
+* Preventing Index Errors when rows were empty or shapes were irregular
+* Generating each block using CELL_SIZE instead of hard-coded 3
+* Adding the block to a sprite group so Pygame could handle rendering and collisions
+* Improving readability and scalability
+
+
+<img width="1560" height="612" alt="image" src="https://github.com/user-attachments/assets/0b6529fd-3abd-4337-be54-66ea0e335911" />
+
+
+With these fixes, the obstacle class became robust, modular, and fully functional.
+
+
+# Trial and Error Improvements
+
+Once the main system worked, I performed some testing to refine the final look.
+
+Colour Testing:
+I experimented with colours such as:
+((243, 200, 80)) which was yellow but decided to revert back to the ordinal green of 243, 216, 63 (final choice) As the requirment specified green, and this green shade was similar to other Space invader games.
+
+Colour adjustments helped improve visibility and match the classic art style.
+
+Cell Size Testing:
+I tested multiple CELL_SIZE values, including:
+6,15 Back to 6
+
+This allowed me to find a value that produced the best balance between clarity, size, and retro styling.
+
+Spacing Test (Original “3”):
+I experimented with scaling the spacing value:
+Changed 3 → 6
+Then back to 3
+
+Finally aligned spacing with CELL_SIZE
+This resulted in more consistent proportions.
 
 
 How I Used the References:
