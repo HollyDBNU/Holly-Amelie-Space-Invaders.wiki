@@ -1,0 +1,13 @@
+Welcome to the Holly-Amelie-Space-Invaders wiki!
+
+Welcome to the Space_Invaders_Python wiki! This wiki documents our development, testing, and integration of the Space Invaders assignment.
+
+Requirement 1: The full invaders array should include the three types of aliens. These should move from side to side, and fire at the player at random. Their speed of movement should increase as the invaders are reduced in number (from being shot). Owner: Amelie Dale
+
+Requirement 2: The defender (player) should be able to shoot multiple bullets continuously. Owner: Holly Dickinson
+
+Requirement 2:Implement collision detection so that invaders are destroyed when successfully shot by the player, and that the player loses a life and respawns (until run out of lives) when shot by an invader. Owner: Amelie Dale
+
+Requirement 3: The four green barriers should diminish every time they are shot by both the invaders and the defender/player. Owner: Holly Dickinson
+
+All remaining aspects of the project were developed collaboratively through shared planning, discussion, and joint problem-solving, ensuring that every feature was understood, tested, and refined collectively.
