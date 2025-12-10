@@ -130,6 +130,32 @@ Changes included:
 
 With these fixes, the obstacle class became robust, modular, and fully functional.
 
+## 7 Incorrect Spacing Formula
+
+The first issue I encountered when creating 4 that needed spacing across the screen was a spacing issue evident below.
+
+Changes included:
+* Identifying the incorrect use of usable_width // num
+* Replacing it with a gap-based value using (num - 1)
+* Ensuring spacing only activates when more than one obstacle exists
+* Testing the alignment for consistent positioning
+
+
+<img width="1359" height="262" alt="image" src="https://github.com/user-attachments/assets/32157107-7b1f-44d9-9bf6-64a417d5084e" />
+
+
+Instead of dividing the usable width by the number of gaps between obstacles, the code divided by the number of obstacles. This caused the obstacles to appear unevenly spaced, With this fix, the obstacles became evenly distributed between the margins, producing correct placement every time.
+
+## 8 Incorrect Attribute Name
+
+The next issue was a runtime error caused by using the wrong attribute inside the loop, the code attempted to access obs.block_group, which does not exist in the Obstacle class. The correct attribute is obs.blocks_group, containing all block sprites that make up a single obstacle.
+
+
+<img width="1356" height="438" alt="image" src="https://github.com/user-attachments/assets/5f9090f5-2125-4e7c-8357-a1499ff70362" />
+
+
+By changing the attribute name and testing the game so it no longer crashed due to the obstacle the obstacle system successfully loaded all block sprites, enabling full interaction with lasers and gameplay events. The tips from Reference 1 helped me to support the fixing and creation of this.
+
 
 ## Trial and Error Improvements
 
@@ -166,3 +192,19 @@ Reference 1-> Code, C. (2025). Space Invaders Python Code Github - Search Videos
 Reference 2-> Maranan, M. (2023). How to Create a Space Invaders Game in Python - the Python Code. [online] Thepythoncode.com. Available at: https://thepythoncode.com/article/make-a-space-invader-game-in-python [Accessed 5 Dec. 2025].
 
 Reference 3-> Shinners, P. (n.d.). Pygame Tutorials - Import and Initialize — Pygame v2.0.0.dev25 Documentation. [online] www.pygame.org. Available at: https://www.pygame.org/docs/tut/ImportInit.html [Accessed 5 Dec. 2025].
+
+# Spaceship Requirement
+
+Entry: Player Spaceship & Mystery Ship Integration
+Commit: Implement player movement and mystery ship with explosion sound
+
+Purpose:
+The purpose of this entry is to document the full development journey of the player spaceship and mystery ship systems for the Space Invaders project. The player spaceship must move, remain within the screen edge and must shoot. In addition to meeting the core project requirements, I also implemented a mystery ship feature that travels across the top of the and plays an explosion sound when destroyed. This mystery ship was not part of the original specification, but was developed as an above and beyond extension to enhance the gameplay
+
+Contains:
+* A Spaceship class which moves and stays within the screen
+* A MysteryShip that spawns, travels across the top of the screen, and can be destroyed
+* Integration of sounds to load and play an explosion sound when the mystery ship is hit
+* Spawn timing logic (intervals/randomised) for the mystery ship to ensure unpredictability
+* Small amounts of Collision handling so lasers remove the mystery ship, trigger sound, and update score the rest of the collision requirement has been handled by Amelie due to our split of requirement 2
+* Debugging and test notes to ensure movement is smooth, audio plays once per destruction, and no crashes occur.
