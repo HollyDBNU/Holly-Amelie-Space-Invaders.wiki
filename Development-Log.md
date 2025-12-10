@@ -194,7 +194,7 @@ This system ensured lasers fired at a controlled rate while supporting simple au
 
 ![shoot](https://github.com/user-attachments/assets/c95d2c14-7ff4-442b-a780-2e1c4a4d454f)
 
-##4. Added Boundary Control and Reset Functionality
+## 4. Added Boundary Control and Reset Functionality
 
 To ensure stable and consistent gameplay, I introduced boundary's and a reset system were introduced. The boundary logic keeps the spaceship within the playable area, preventing it from moving past either edge. And the reset method was implemented to reposition the player at the start of each round and clear any active lasers. Together, these features created a functional space ship
 
