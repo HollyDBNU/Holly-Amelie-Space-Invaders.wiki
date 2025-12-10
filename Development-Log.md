@@ -163,7 +163,7 @@ Once the main system worked, I performed some testing to refine the final look.
 
 Colour Testing:
 I experimented with colours such as:
-((243, 200, 80)) which was yellow but decided to revert back to the ordinal green of 243, 216, 63 (final choice) As the requirment specified green, and this green shade was similar to other Space invader games.
+((243, 200, 80)) which was yellow but decided to revert back to the ordinal green of 0,255,0 (final choice) As the requirment specified green, and this green shade was similar to other Space invader games.
 
 Colour adjustments helped improve visibility and match the classic art style.
 
@@ -208,3 +208,32 @@ Contains:
 * Spawn timing logic (intervals/randomised) for the mystery ship to ensure unpredictability
 * Small amounts of Collision handling so lasers remove the mystery ship, trigger sound, and update score the rest of the collision requirement has been handled by Amelie due to our split of requirement 2
 * Debugging and test notes to ensure movement is smooth, audio plays once per destruction, and no crashes occur.
+
+
+# Spaceship Requirement (player)
+
+Purpose:
+The purpose of this entry is to document the full development process of my player spaceship, The spaceship needed to move smoothly across the screen, fire lasers, and stay within the boundaries. This log outlines the design process, the improvements made throughout development, and the testing. Whilst their may be some links to the firing of lasers, the development of that will be within its own Wiki Section. General gameplay logic and design patterns were explored through online tutorials and documents (Reference 1; Reference 2)
+
+Contains:
+* A Spaceship class that handles movement, firing, and positioning
+* Boundary logic to keep the player on-screen
+* A laser sound effect triggered during firing, above requirement
+* Reset functionality to reposition the player between rounds
+
+## Initial Spaceship Setup
+
+The first stage of development involved creating the core spaceship sprite.
+
+Key steps included:
+
+* Loading the spaceship image
+* Creating a rect anchored at the bottom centre of the screen
+* Introducing a speed variable for movement
+* Preparing a laser sprite group for future firing behaviour
+
+This established the basic visual and positional foundation for the spaceship.
+
+
+
+
