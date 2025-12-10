@@ -156,6 +156,7 @@ Finally aligned spacing with CELL_SIZE
 This resulted in more consistent proportions.
 
 
+
 ## How I Used the References:
 
 When creating my obstacle system, I followed examples from online tutorials that demonstrated how Space Invaders obstacles are typically built using grids of blocks.
