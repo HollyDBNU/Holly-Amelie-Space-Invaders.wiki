@@ -36,126 +36,62 @@ Contains:
 * Row and column values to create a scalable size.
 * Debugging improvements to ensure the obstacle is working and does not crash the game
 
-## 1. Initial Code, Buggy Obstacle Implementation
+## Initial Code — Early Obstacle Structure
 
-My starting point was a basic obstacle system made up of a Block class and an Obstacle class.
-
-The initial attempt included:
-* A Block class with no Surface assigned (meaning Pygame had nothing to draw)
-* No rect for positioning or collisions
-* Hard-coded values (e.g., 3) for spacing
-* A grid loop that caused repeated Index Error crashes whenever the grid wasn’t perfectly shaped
-Evident within the commit below.
+The first version consisted of a basic Block class and Obstacle class. At this stage the system loaded, but several features were missing such as proper rendering, positioning logic, and collision-ready rects. This resulted in unreliable visuals and inconsistent obstacle behaviour.
 
 
 <img width="1552" height="596" alt="image" src="https://github.com/user-attachments/assets/df6925fe-92b8-4b77-8c20-41f2d7566127" />
 
 
+## Added Constants for Scalability
 
-As a result, this early version produced unreliable rendering, inconsistent behaviour, and frequent crashes.
+I then introduced two constants to make the obstacle more reliable:
 
-## 2. Added Constants
-
-To begin to fix previous errors, my next commit introduced two important constants:
-
-* CELL_SIZE → controls the width/height of each grid cell, making the obstacle scalable
-* BLOCK_COLOR → defines the fill colour of each block
-Evident within the commit below.
+* CELL_SIZE – determines the width/height of each block
+* BLOCK_COLOR – defines the colour of each block
 
 
-<img width="1553" height="266" alt="image" src="https://github.com/user-attachments/assets/ea950a86-e658-4f73-9b8c-ed6817b542ec" />
+<img width="380" height="56" alt="image" src="https://github.com/user-attachments/assets/bbd896cb-c739-4a5c-a1da-d2d0844348e1" />
 
 
-This helped remove magic numbers and made the block behaviour cleaner and easier to manage later. Which later when combining our codes proved to be helpful as we can line them up and ensure continuity. 
 
-## 3. Added pygame Import
+These changes removed hard-coded magic numbers and made future editing far easier.
 
-To prepare for the improved rendering system, I added import pygame. I vital step I almost missed out on.
-This ensured the file had everything needed for sprite creation, surfaces, and collision functions.
-This commit mostly ensured that the module was self-contained.
+## Added pygame Import
 
-This was essential because the Pygame library provides the tools for sprite creation, Surfaces, rects, and collision detection.
-My understanding of this step came directly from the Pygame documentation (Reference 3).
+A simple but essential step: ensuring pygame was imported at the top of the file. Predominately using reference 3 to help support my actions
+
+This enabled surface creation, rect usage, and sprite functionality. Which I then checked within the Terminal.
 
 
-<img width="1554" height="217" alt="image" src="https://github.com/user-attachments/assets/83831c8b-9740-4d8d-978d-61acda95ba22" />
+<img width="876" height="193" alt="image" src="https://github.com/user-attachments/assets/b80e060c-ccdb-4c83-a148-9286b3a4facc" />
+
+## Improved the Block Class
+
+The Block class was rewritten to become a proper Pygame sprite. 
+
+Improvements included:
+* Creating a visible Pygame Surface Filling the surface with the selected block colour 
+* Adding a rect for rendering and collision detection Removing placeholder code and replacing it with meaningful logic 
+
+This allowed each block to display correctly and interact with lasers. 
+
+<img width="88" height="70" alt="image" src="https://github.com/user-attachments/assets/398e20fd-adb6-449a-bc44-63fa030856c8" />
 
 
-## 4. Improved Classification of the Block
+## Designed the Obstacle Grid Shape
 
-In this stage, I rewrote the Block class entirely, transforming it into a fully defined Pygame sprite.
+I replaced a partial early grid with a fully structured shape representing the classic Space Invaders shield. 
+The grid defines: Cells that should contain blocks (1) Cells that should remain empty (0) 
 
-Changes included:
-
-* Creating a Pygame Surface so the block is visible.
-* Filling the surface with a chosen colour.
-* Defining the rect using get_rect() to allow proper placement.
-* Removing placeholder variables and replacing them with meaningful logic.
-
-This allowed each block to be drawn correctly and collide with lasers. Evident in the Commit Below.
+This allowed me to visually test the silhouette of the obstacle. 
 
 
-<img width="1558" height="599" alt="image" src="https://github.com/user-attachments/assets/2f69ba73-c6bb-4bd7-b525-435917b4aaa8" />
+<img width="314" height="223" alt="image" src="https://github.com/user-attachments/assets/e6ca70da-504f-4cca-84c4-392d5c29f86d" />
 
 
-## 5. Fully Defined the Grid to Create the Shape
-
-Next, I replaced the partial grid with a full, properly structured grid representing the Space Invaders obstacle shape.
-
-This grid:
-* Defines which cells should contain blocks (1)
-* Defines which cells should be empty (0)
-* Controls the overall silhouette of the obstacle
-
-Creating the grid early allowed me to visually test the obstacle structure before refining the behaviour.
-
-
-<img width="1559" height="699" alt="image" src="https://github.com/user-attachments/assets/38c5b9f0-3fac-4017-917f-9dd4598ac523" />
-
-
-## 6. Completed the Obstacle Class
-
-The final obstacle code required a full rewrite of how the obstacle loops through the grid.
-
-Changes included:
-* Switching from range(len(grid[0])) to a safer double enumerate()
-* Preventing Index Errors when rows were empty or shapes were irregular
-* Generating each block using CELL_SIZE instead of hard-coded 3
-* Adding the block to a sprite group so Pygame could handle rendering and collisions
-* Improving readability and scalability
-
-
-<img width="1560" height="612" alt="image" src="https://github.com/user-attachments/assets/0b6529fd-3abd-4337-be54-66ea0e335911" />
-
-
-With these fixes, the obstacle class became robust, modular, and fully functional.
-
-## 7 Incorrect Spacing Formula
-
-The first issue I encountered when creating 4 that needed spacing across the screen was a spacing issue evident below.
-
-Changes included:
-* Identifying the incorrect use of usable_width // num
-* Replacing it with a gap-based value using (num - 1)
-* Ensuring spacing only activates when more than one obstacle exists
-* Testing the alignment for consistent positioning
-
-
-<img width="1359" height="262" alt="image" src="https://github.com/user-attachments/assets/32157107-7b1f-44d9-9bf6-64a417d5084e" />
-
-
-Instead of dividing the usable width by the number of gaps between obstacles, the code divided by the number of obstacles. This caused the obstacles to appear unevenly spaced, With this fix, the obstacles became evenly distributed between the margins, producing correct placement every time.
-
-## 8 Incorrect Attribute Name
-
-The next issue was a runtime error caused by using the wrong attribute inside the loop, the code attempted to access obs.block_group, which does not exist in the Obstacle class. The correct attribute is obs.blocks_group, containing all block sprites that make up a single obstacle.
-
-
-<img width="1356" height="438" alt="image" src="https://github.com/user-attachments/assets/5f9090f5-2125-4e7c-8357-a1499ff70362" />
-
-
-By changing the attribute name and testing the game so it no longer crashed due to the obstacle the obstacle system successfully loaded all block sprites, enabling full interaction with lasers and gameplay events. The tips from Reference 1 helped me to support the fixing and creation of this.
-
+6. Completed the Obstacle Class The final version of the obstacle used an improved loop structure: Replaced index-based loops with enumerate() for safer iteration Prevented index errors when rows were uneven Created blocks using CELL_SIZE for correct scaling Added each block to a shared sprite group for rendering & collisions. As a result the obstacle was system fully functional.
 
 ## Trial and Error Improvements
 
@@ -226,7 +162,6 @@ Contains:
 The first stage of development involved creating the core spaceship sprite.
 
 Key steps included:
-
 * Loading the spaceship image
 * Creating a rect anchored at the bottom centre of the screen
 * Introducing a speed variable for movement
@@ -234,6 +169,37 @@ Key steps included:
 
 This established the basic visual and positional foundation for the spaceship.
 
+## Implemented Horizontal Movement
+
+The next stage introduced player-controlled movement through keyboard input.
+
+Enhancements included:
+* Using pygame.key.get_pressed() for smooth, continuous input
+* Allowing left and right movement through arrow keys
+* Ensuring consistent and responsive movement at a fixed speed
+
+This allowed for movement similar to the original Space Invaders arcade game.
 
 
+![left and right](https://github.com/user-attachments/assets/600dc49a-15db-4816-af8b-1155642ad508)
 
+## Added Laser Firing and Cooldown System
+
+To replicate classic gameplay, the spaceship needed to fire projectiles upward.
+After creating a laser file I linked it back to my spaceship allowing it to shoot.
+Also incorporating a laser sound to go above and beyond my requirement.
+
+This system ensured lasers fired at a controlled rate while supporting simple audio integration.
+
+
+![shoot](https://github.com/user-attachments/assets/c95d2c14-7ff4-442b-a780-2e1c4a4d454f)
+
+##4. Added Boundary Control and Reset Functionality
+
+To ensure stable and consistent gameplay, I introduced boundary's and a reset system were introduced. The boundary logic keeps the spaceship within the playable area, preventing it from moving past either edge. And the reset method was implemented to reposition the player at the start of each round and clear any active lasers. Together, these features created a functional space ship
+
+## References 
+
+* Reference 1-> Code, C. (2025). Space Invaders Python Code Github - Search Videos. [online] Youtube.com. Available at: https://www.bing.com/videos/search?q=space+invaders+python+code+github&&view=detail&mid=5F769E8800F87FCE775F5F769E8800F87FCE775F&FORM=VAMGZC [Accessed 2 Jul. 2021].
+
+* Reference 2-> Maranan, M. (2023). How to Create a Space Invaders Game in Python - the Python Code. [online] Thepythoncode.com. Available at: https://thepythoncode.com/article/make-a-space-invader-game-in-python [Accessed 5 Dec. 2025].
