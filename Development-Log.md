@@ -194,7 +194,7 @@ This system ensured lasers fired at a controlled rate while supporting simple au
 
 ![shoot](https://github.com/user-attachments/assets/c95d2c14-7ff4-442b-a780-2e1c4a4d454f)
 
-## 4. Added Boundary Control and Reset Functionality
+##Added Boundary Control and Reset Functionality
 
 To ensure stable and consistent gameplay, I introduced boundary's and a reset system were introduced. The boundary logic keeps the spaceship within the playable area, preventing it from moving past either edge. And the reset method was implemented to reposition the player at the start of each round and clear any active lasers. Together, these features created a functional space ship
 
@@ -203,3 +203,47 @@ To ensure stable and consistent gameplay, I introduced boundary's and a reset sy
 * Reference 1-> Code, C. (2025). Space Invaders Python Code Github - Search Videos. [online] Youtube.com. Available at: https://www.bing.com/videos/search?q=space+invaders+python+code+github&&view=detail&mid=5F769E8800F87FCE775F5F769E8800F87FCE775F&FORM=VAMGZC [Accessed 2 Jul. 2021].
 
 * Reference 2-> Maranan, M. (2023). How to Create a Space Invaders Game in Python - the Python Code. [online] Thepythoncode.com. Available at: https://thepythoncode.com/article/make-a-space-invader-game-in-python [Accessed 5 Dec. 2025].
+
+# Laser Requirment
+
+Entry:Laser Development and Debugging  
+Commit: Implement Laser sprite with movement and off-screen removal
+
+Purpose:
+The Laser provides the player projectiles used to interact with enemies and obstacles. Each laser is a small Pygame sprite that moves vertically, is managed by a sprite group for updates and collisions, and is removed when it leaves the play area.
+This page summarises the design choices, implementation details, and testing performed to ensure reliable firing. References 1 and reference 2 were used to support this creation.
+
+Contains
+* A Laser sprite class
+* 0ff-screen removal (top and bottom)  
+* Small, efficient Surface for minimal draw cost  
+* Integration with the spaceship's laser group for update and collision handling, Whilst collisions were not apart of my main requirement, to show that my obstacles worked I incorporated some collision code within my individual main.
+
+## Designing the Appearance 
+
+Before adding any logic, I created a simple representation for the laser:
+A small, thin rectangle for a clean “beam” effect
+A fixed size, so multiple lasers could be on screen.
+A bright red colour to contrast against the green obstacles and dark background.
+
+This was done with a basic Pygame Surface:
+self.image = pygame.Surface((2, 12))
+self.image.fill((255, 0, 0))
+
+I chose this size after testing it with ((10, 12)) which was thicker, not consistent with the original theme of space invaders.
+This approach allowed me to avoid image files and keep the laser lightweight, which is important since lasers can be fired frequently.
+
+## Positioning and Movement
+
+To make the laser fire naturally from the spaceship’s cannon, I positioned it using the ship’s rect.center, which keeps the beam aligned regardless of movement, screen size, or future sprite changes, Once positioned I added a speed class to move lasers in both directions.
+
+
+![lasers](https://github.com/user-attachments/assets/7701b201-60fb-4c9c-9461-564935c02430)
+
+
+## Testing & Behaviour
+* Verified upward-firing lasers (speed negative) travel toward the top of the screen and are removed when off-screen.
+* Verified lasers correctly collide with enemy sprites and obstacles.
+* Single-frame and rapid-fire tests ensure cooldowns and multiple lasers are handled by the sprite group without frame hitches.
+
+
