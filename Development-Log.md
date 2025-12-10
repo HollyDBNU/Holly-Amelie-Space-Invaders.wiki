@@ -1,7 +1,7 @@
 # **Amelie Dale:**
 ### Entry 1: Initial Game Setup
 
-Commit: [Initial Project Setup](https://github.com/AmelieDale/Space_Invaders_Python/commit/fd7d3e084b969d0beb63b981d7ed728a5b07d084)
+Commit: [Initial Project Setup](274ab7772c40f0fc4d343b570348b52f01eb8df5)
 
 Purpose: Creating a base PyGame window onto which we can build our space invaders game as well as a main loop that the rest of the mechanics can be built on.
 
