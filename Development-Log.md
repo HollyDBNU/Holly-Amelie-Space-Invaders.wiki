@@ -28,13 +28,15 @@ Commit: Implement obstacle class with grid-based blocks
 Purpose: The purpose of this entry is to document the full development journey of my obstacle system for the Space Invaders project. The obstacle is constructed using a grid of small block sprites, and must render correctly, scale properly, and interact with gameplay elements such as lasers. This log explains the original issues, the improvements I made step-by-step, and the testing carried out to refine the final design.
 General techniques are demonstrated in online tutorials (Reference 1; Reference 2), while the Pygame-specific implementation details—such as creating Surfaces and rects—were guided by the official Pygame documentation (Reference 3).
 
+# Obstacle Requirment
+
 Contains:
 * An obstacle class that loops through a 2d grid
 * A block class used to generate the obstacle
 * Row and column values to create a scalable size.
 * Debugging improvements to ensure the obstacle is working and does not crash the game
 
-# 1. Initial Code, Buggy Obstacle Implementation
+## 1. Initial Code, Buggy Obstacle Implementation
 
 My starting point was a basic obstacle system made up of a Block class and an Obstacle class.
 
@@ -52,7 +54,7 @@ Evident within the commit below.
 
 As a result, this early version produced unreliable rendering, inconsistent behaviour, and frequent crashes.
 
-# 2. Added Constants
+## 2. Added Constants
 
 To begin to fix previous errors, my next commit introduced two important constants:
 
@@ -66,7 +68,7 @@ Evident within the commit below.
 
 This helped remove magic numbers and made the block behaviour cleaner and easier to manage later. Which later when combining our codes proved to be helpful as we can line them up and ensure continuity. 
 
-# 3. Added pygame Import
+## 3. Added pygame Import
 
 To prepare for the improved rendering system, I added import pygame. I vital step I almost missed out on.
 This ensured the file had everything needed for sprite creation, surfaces, and collision functions.
@@ -79,7 +81,7 @@ My understanding of this step came directly from the Pygame documentation (Refer
 <img width="1554" height="217" alt="image" src="https://github.com/user-attachments/assets/83831c8b-9740-4d8d-978d-61acda95ba22" />
 
 
-# 4. Improved Classification of the Block
+## 4. Improved Classification of the Block
 
 In this stage, I rewrote the Block class entirely, transforming it into a fully defined Pygame sprite.
 
@@ -96,7 +98,7 @@ This allowed each block to be drawn correctly and collide with lasers. Evident i
 <img width="1558" height="599" alt="image" src="https://github.com/user-attachments/assets/2f69ba73-c6bb-4bd7-b525-435917b4aaa8" />
 
 
-#5. Fully Defined the Grid to Create the Shape
+## 5. Fully Defined the Grid to Create the Shape
 
 Next, I replaced the partial grid with a full, properly structured grid representing the Space Invaders obstacle shape.
 
@@ -111,7 +113,7 @@ Creating the grid early allowed me to visually test the obstacle structure befor
 <img width="1559" height="699" alt="image" src="https://github.com/user-attachments/assets/38c5b9f0-3fac-4017-917f-9dd4598ac523" />
 
 
-#6. Completed the Obstacle Class
+## 6. Completed the Obstacle Class
 
 The final obstacle code required a full rewrite of how the obstacle loops through the grid.
 
@@ -129,7 +131,7 @@ Changes included:
 With these fixes, the obstacle class became robust, modular, and fully functional.
 
 
-# Trial and Error Improvements
+## Trial and Error Improvements
 
 Once the main system worked, I performed some testing to refine the final look.
 
@@ -154,7 +156,7 @@ Finally aligned spacing with CELL_SIZE
 This resulted in more consistent proportions.
 
 
-How I Used the References:
+## How I Used the References:
 
 When creating my obstacle system, I followed examples from online tutorials that demonstrated how Space Invaders obstacles are typically built using grids of blocks.
 
