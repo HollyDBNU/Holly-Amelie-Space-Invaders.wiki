@@ -246,4 +246,51 @@ To make the laser fire naturally from the spaceship’s cannon, I positioned it 
 * Verified lasers correctly collide with enemy sprites and obstacles.
 * Single-frame and rapid-fire tests ensure cooldowns and multiple lasers are handled by the sprite group without frame hitches.
 
+# Mystery Ship — Development & Enhancements
+**Entry:** Mystery Ship Implementation and Polish  
+**Commit:** Add autonomous mystery ship with audio, font, and background music
+
+## Purpose
+This entry documents the implementation of a Mystery Ship for the Space Invaders project. This feature goes *above and beyond* the base requirement: in addition to implementing a traversing bonus enemy, I added an explosion sound effect, a looping background music track, and a custom retro font for on-screen score and UI, improving player feedback and overall polish. The objective was to increase engagement and demonstrate extra technical and design effort beyond the core assignment.
+
+# Mysteryship - Beyond Requirement
+
+Entry: Mystery Ship Implementation and Polish
+Commit: Add autonomous mystery ship with audio, font, and background music
+
+Purpose: This entry documents the implementation of a Mystery Ship for the Space Invaders project. This feature goes beyond the base requirement: in addition to implementing a bonus enemy, I added an explosion sound effect, a looping background music track, and a custom retro font for on-screen score and UI to improve the game . The objective was to increase engagement and demonstrate extra technical and design effort beyond the assignment.
+
+
+Contains:
+* A MysteryShip sprite that goes along the top of the screen and is removed when off-screen or hit.  
+* Explosion sound effect on destruction via `pygame.mixer.Sound()`   
+* Persistent background music using `pygame.mixer.music` to create atmosphere.  
+* A custom font (monogram) for score readouts to increase a space invaders aesthetic.  
+* Integration notes on spawn frequency, scoring, and sound management.
+
+## Implementation Summary
+
+* Spawn & timing: Mystery ship appears sporadically using a timed USEREVENT (`MYSTERYSHIP`) set to a random interval (4–8s) to keep encounters unpredictable.  
+* Movement: The ship starts just off the right edge and moves left at a fixed speed until it leaves the left side of the screen.  
+* Scoring: On hit, the player receives a score bonus (e.g., +500) and a short popup can display the awarded points in a custom font.  
+* Audio: Explosion sound plays when the ship is destroyed; background music plays on loop to enhance the game mood.
+
+
+![Mysteryship](https://github.com/user-attachments/assets/745ed4fc-e009-4856-b5be-b017fec5ecf6)
+
+## Above requirement
+
+While the base requirement was simply to implement core gameplay , the Mystery Ship adds a skill-based reward and several polish features:
+
+* Audio feedback: Explosion sound and background music improves the game making it more enjoyable.
+* Visual identity: A custom font for score popups and elevates presentation.
+* Gameplay depth: Improves replayability.
+
+## Balancing & Tuning
+
+* Spawn frequency: Randomized between 4–8 seconds to keep it rare and valuable.
+* Speed: Tuned to be possible but challenging to hit.
+* Score: Large enough (+500) to be meaningful, but balanced.
+
+## Reference for sounds and fonts
 
