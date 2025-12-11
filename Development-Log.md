@@ -1,4 +1,15 @@
 # **Amelie Dale:**
+
+This section of the development log documents the full process of fulfilling the following requirement:
+**Requirement: The full invaders array should include the three types of aliens. These should move**
+**from side to side, and fire at the player at random. Their speed of movement should increase as the**
+**invaders are reduced in number (from being shot).**
+Each entry has the following:
+- A link to the relevant commit
+- Purpose of the entry
+- Content of the entry
+- Testing performed on the entry
+
 ### Entry 1: Initial Game Setup
 
 **Commit:** [Initial Project Setup](274ab7772c40f0fc4d343b570348b52f01eb8df5)
@@ -229,6 +240,20 @@ if alien_count < self.previous_alien_count:
 
 ![Start Screen with Graphics](https://github.com/user-attachments/assets/5e974bf2-3835-4764-814b-9f9257d4da05)
 
+### Summary
+
+In summary, the alien fleet now performs all behaviours listed in the requirement, as well as enhanced movement modes. 
+
+The final implementation meets the requirement by providing:
+- A complete alien formation made up of three different types.
+- Side-to-side movement with screen-edge detection
+- Downward stepping behaviour
+- Randomised alien firing at timed intervals
+- Progressive speed increases as aliens are killed
+
+The final implementation also goes beyond the brief by: 
+- Implementing a functional start menu
+- Incorporating difficulty scaling using NumPy functions
 # **Holly Dickinson:**
 
 # Obstacle Requirement
