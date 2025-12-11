@@ -1,9 +1,11 @@
 # **Amelie Dale:**
 
 This section of the development log documents the full process of fulfilling the following requirement:
+
 **Requirement: The full invaders array should include the three types of aliens. These should move**
 **from side to side, and fire at the player at random. Their speed of movement should increase as the**
 **invaders are reduced in number (from being shot).**
+
 Each entry has the following:
 - A link to the relevant commit
 - Purpose of the entry
