@@ -53,11 +53,90 @@
 
 <img width="610" height="641" alt="Alien Grid - Still" src="https://github.com/user-attachments/assets/c1a5d002-b16e-4d75-811f-2013226a2454" />
 
+### Entry 4: Move the Aliens horizontally and downwards when triggered by hitting the edge of the screen
+
+**Commit:**[Add horizontal movement and edge-triggered downward shift](https://github.com/HollyDBNU/Holly-Amelie-Space-Invaders/commit/a8cec4b5615ef753f2baacdf8380f430e73a881e)
+
+**Purpose:** To give the alien fleet authentic Space-Invaders-style behaviour by enabling horizontal movement, detecting screen-edge collisions, and triggering a vertical drop when the formation changes direction. This creates the classic sweeping descent pattern and lays the groundwork for increasing difficulty as play continues.
+
+**Contains:**
+- Integrated horizontal movement by updating all aliens each frame using `self.alien_direction * self.alien_speed`.
+- Added edge detection logic inside `alien_finder()` that flips direction whenever any alien touches the left or right screen boundary.
+- Implemented `alien_move_down(distance)` to drop the entire alien formation vertically whenever a direction flip occurs.
+- Removed old redundant update call so alien movement is now fully handled through the modified update system.
+- Ensured movement and edge-checking are called each frame through the run() loop.
+
+Testing Performed:
+- Aliens confirmed to be moving down when hitting the edge
+- Aliens moving at a consistent speed and changing direction when hitting the edge
+- Logic applied to entire fleet
+- Visual confirmation:
+
+![Aliens moving sideways and down 2](https://github.com/user-attachments/assets/df1f61c1-eb39-4bec-abba-3af788e65161)
+
+### Entry 5: Laser Class and Timed Random Alien Firing
+
+**Commit**: [Add Laser class and implement timed random alien firing](https://github.com/HollyDBNU/Holly-Amelie-Space-Invaders/commit/38fdb2e4d49b11302a77544ab43d1e24dffd4371)
+
+**Purpose:** To introduce enemy projectile behaviour by allowing aliens to shoot at regular intervals. This update adds the dedicated Laser class, integrates timed firing through Pygame’s event system, and ensures fired lasers behave correctly within the game world. This is a key step toward enabling full combat interactions between the player and the alien fleet.
+
+**Contains:** 
+- Added a new laser class for enemy projectiles
+- Added logic for selecting a random alien to fire every 800ms
+- Integrated laser creation into the main game loop
+- Added code to destroy the laser when out of bounds for efficiency
+
+**Testing Performed:**
+- Confirmed that the `ALIENLASER `event fires approximately every 800ms using the following code. The output below confirms that the laser is working as expected.
+
+```py
+if event.type == ALIENLASER:
+                game.alien_shoot()
+                print("Shot time:", clock)
+```
+
+<img width="209" height="275" alt="Screenshot 2025-12-11 130949" src="https://github.com/user-attachments/assets/67683736-c732-4df8-9061-323220fbe019" />
+
+- Visually confirmed that each spawned laser appears at the correct location and maintains the expected velocity. 
+
+![Aliens Shoot Randomly](https://github.com/user-attachments/assets/df5d4a14-e42d-4563-9ff3-6450f295b289)
+
+### Entry 6: 
+
+**Commit:** [Increase Aliens speed when killed](https://github.com/HollyDBNU/Holly-Amelie-Space-Invaders/commit/99b46ec39e60fbb53938f4d2ecdb3a07c2548d93)
+
+**Purpose:** To implement the requirement that the alien formation becomes progressively faster as their numbers decrease. This introduces dynamic difficulty scaling, reflecting the original Space Invaders behaviour where the final few aliens move significantly faster than the full formation.
+
+**Contains:**
+- Logic in check_alien_speed_up() to increase alien_speed whenever the alien count decreases
+- Added code to kill a random alien when the spacebar is pressed to demonstrate for the individual requirement
+
+**Testing Performed:**
+- Visual confirmation of aliens being 'killed' at random when spacebar pressed:
+
+![Aliens killed at random](https://github.com/user-attachments/assets/c5c2c6f1-2943-4057-a2ea-d5d9bb7902b7)
+
+- Used the following code to confirm that speed increases when alien count decreases. The image shows that speed is increasing as alien count decreases.
+
+```py
+if alien_count < self.previous_alien_count:
+            base_speed_increase = 0.03
+            speed_increase = base_speed_increase * self.speed_multiplier
+
+            self.alien_speed = min(self.alien_speed + speed_increase, self.max_alien_speed)
+            print('Speed:', self.alien_speed, 'Alien Count:', alien_count)
+
+            if self.use_numpy:
+                self.create_alien_positions()    
+```
+
+<img width="301" height="306" alt="image" src="https://github.com/user-attachments/assets/556e512a-196a-4743-8f2e-f45f16cadd5e" />
+
 
 
 # **Holly Dickinson:**
 
-# Obstacle Requirment
+# Obstacle Requirement
 
 Entry: Obstacle Development and Debugging 
 Commit: Implement obstacle class with grid-based blocks
