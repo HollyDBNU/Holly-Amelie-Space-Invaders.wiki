@@ -530,4 +530,62 @@ While the base requirement was simply to implement core gameplay , the Mystery S
 
 ## Summary
 
-This Space Invaders project demonstrates the full development of key aspects of the game including obstacles, the player spaceship, lasers, and an above-requirement mystery ship feature. Throughout the process, each component was designed, tested, and refined using different techniques supported by online tutorials and official Pygame documentation. The obstacle system was built using a grid of block sprites, the spaceship was added with smooth movement, firing, and boundarys , and a laser system. Beyond the core requirements, a mystery ship was added with sound effects, randomised spawning, custom retro font , and background music to enhance gameplay and presentation. Together, these systems form a polished, functional game.
+This Space Invaders project demonstrates the full development of key aspects of the game including obstacles, the player spaceship, lasers, and an above-requirement mystery ship feature. Throughout the process, each component was designed, tested, and refined using different techniques supported by online tutorials and official Pygame documentation. The obstacle system was built using a grid of block sprites, the spaceship was added with smooth movement, firing, and boundarys , and a laser system. Beyond the core requirements, a mystery ship was added with sound effects, randomised spawning, custom retro font , and background music to enhance gameplay and presentation. Together, these systems form a polished, functional game.#
+
+
+
+# Integration & Collaboration Summary
+
+Throughout the development of our Space Invaders project, we encountered several integration challenges that affected our workflow and final code structure. Most of these issues were related to technical limitations in GitHub, as well as file-path inconsistencies across devices.
+
+### Technical Issues Encountered
+## 1. GitHub Sync Failures
+During development, GitHub repeatedly experienced syncing issues, including:
+* Files appearing updated locally but not pushing correctly
+* Merge conflicts occurring even when no conflicting changes existed
+* The repository temporarily breaking and refusing to accept commits
+* GitHub Desktop occasionally losing connection with the remote branch
+* These problems slowed down integration and prevented us from keeping a single, clean shared codebase during some stages of development.
+
+## 2. File Path & Asset Directory Changes
+
+* Another major issue involved asset paths and inconsistent directory structures:
+* Image and sound files were stored in different folders on each contributor’s machine
+* Pygame asset paths broke after each pull due to mismatched directory names
+* File sizes and naming conventions (e.g., uppercase/lowercase PNG names) caused loading failures
+* Some assets needed resizing or reformatting to work consistently on both systems
+* This required us to repeatedly adjust file paths, standardise folder names, and create fallback loaders to ensure the game ran reliably on both ends.
+
+
+## To prevent further conflicts:
+
+Due to limited time because of a last minute change of teams and to prevent further time constrains we created and adapted to make the following:
+
+* A fully merged, working version of the game in a separate document which we then integrated into the main.
+* A clean file path structure ensuring it is consistent.
+* A stable main file where all final adjustments were applied
+* This acted as the support when GitHub syncing became unreliable.
+* Live Collaboration Sessions
+
+## To ensure we still collaborated actively, we worked together on calls where we:
+
+* Debugged code in real time
+* Adjusted logic and gameplay elements together
+* Finalised sprite behaviour, shooting mechanics, spacing, and animations
+* Verified that both machines were running the game identically
+
+
+<img width="759" height="193" alt="image" src="https://github.com/user-attachments/assets/178db092-62ee-4c94-ab35-1caa400cf5c0" />
+
+
+
+<img width="183" height="567" alt="image" src="https://github.com/user-attachments/assets/8f9fb89f-c623-4d41-8774-b040e683a94a" />
+
+
+
+These live sessions allowed us to continue development smoothly despite GitHub issues and ensured both contributors had equal input into the final version of the game.
+
+# Conclusion
+
+Although technical challenges with GitHub syncing, asset path conflicts, and environment differences disrupted our original workflow, we successfully adapted by collaborating directly through real-time calls, in person meetings and working together to build a game and help each other. 
+This ensured the final game was co-created, fully integrated, and functioning as intended.
