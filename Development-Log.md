@@ -1,22 +1,40 @@
 # **Amelie Dale:**
 ### Entry 1: Initial Game Setup
 
-Commit: [Initial Project Setup](274ab7772c40f0fc4d343b570348b52f01eb8df5)
+**Commit:** [Initial Project Setup](274ab7772c40f0fc4d343b570348b52f01eb8df5)
 
-Purpose: Creating a base PyGame window onto which we can build our space invaders game as well as a main loop that the rest of the mechanics can be built on.
+**Purpose:** Creating a base PyGame window onto which we can build our space invaders game as well as a main loop that the rest of the mechanics can be built on.
 
-Contains: 
+**Contains: **
 - PyGame Initialisation
 - A 600x600 window
 - A basic game loop which runs at 60 fps
 - A placeholder Game class ready for future features
 
-Testing Performed:
+**Testing Performed:**
 - Window opens and closes without crashing. Tested by simply running the code and closing the window
 ![Window open close](https://github.com/user-attachments/assets/a4c73803-7710-44be-b76d-6b4d60f1ecae)
 
 - Verified to be running at 60 FPS. This was done by adding in a line of code reading: print(clock.get_fps())
 <img width="1432" height="943" alt="FPS" src="https://github.com/user-attachments/assets/698a70ff-6c18-4239-bdb5-35bfc09faacd" />
+
+
+### Entry 2: Alien Class Creation and Basic Rendering Integration
+
+**Commit:** [Add Alien Class and integrate basic alien rendering into game loop](https://github.com/HollyDBNU/Holly-Amelie-Space-Invaders/commit/02a831d0059caed7f5c13cefeb4fa35b9789ad8f)
+
+**Purpose:** Introducing the first invader into the game. This stage establishes the foundation for the full alien array by creating an Alien class, organising sprite assets, and confirming that aliens can be instantiated and rendered correctly within the main game loop.
+
+**Contains: **
+- Added Alien class
+- Added a Graphics/ folder to store alien sprite images
+- Added an aliens sprite group to the Game class for managing all invader instance
+- Added test code inside the Game class to spawn a red alien to confirm rendering work
+
+**Testing Performed: **
+- Sprites load correctly from file path.
+- Alien Rendered successfully:
+<img width="607" height="638" alt="Alien Drawing" src="https://github.com/user-attachments/assets/393e3e29-f96c-4c10-ba10-904c920453a1" />
 
 
 
