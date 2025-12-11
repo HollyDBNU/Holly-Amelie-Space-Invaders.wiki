@@ -292,5 +292,6 @@ While the base requirement was simply to implement core gameplay , the Mystery S
 * Speed: Tuned to be possible but challenging to hit.
 * Score: Large enough (+500) to be meaningful, but balanced.
 
-## Reference for sounds and fonts
+## Summary
 
+This Space Invaders project demonstrates the full development of key gameplay systems including obstacles, the player spaceship, lasers, and an above-requirement mystery ship feature. Throughout the process, each component was designed, tested, and refined using structured development techniques supported by online tutorials and official Pygame documentation. The obstacle system was built using a scalable grid of block sprites, the spaceship was implemented with smooth movement, firing, and boundary control, and the laser system provided efficient, collision-ready projectiles. Beyond the core requirements, a mystery ship was added with sound effects, randomised spawning, custom retro font display, and background music to enhance gameplay and presentation. Together, these systems form a polished, functional game that recreates the classic arcade experience while demonstrating problem-solving, debugging, and creative extension of the original specification.
