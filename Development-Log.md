@@ -5,7 +5,7 @@
 
 **Purpose:** Creating a base PyGame window onto which we can build our space invaders game as well as a main loop that the rest of the mechanics can be built on.
 
-**Contains: **
+**Contains:**
 - PyGame Initialisation
 - A 600x600 window
 - A basic game loop which runs at 60 fps
@@ -25,13 +25,13 @@
 
 **Purpose:** Introducing the first invader into the game. This stage establishes the foundation for the full alien array by creating an Alien class, organising sprite assets, and confirming that aliens can be instantiated and rendered correctly within the main game loop.
 
-**Contains: **
+**Contains:**
 - Added Alien class
 - Added a Graphics/ folder to store alien sprite images
 - Added an aliens sprite group to the Game class for managing all invader instance
 - Added test code inside the Game class to spawn a red alien to confirm rendering work
 
-**Testing Performed: **
+**Testing Performed:** 
 - Sprites load correctly from file path.
 - Alien Rendered successfully:
 <img width="607" height="638" alt="Alien Drawing" src="https://github.com/user-attachments/assets/393e3e29-f96c-4c10-ba10-904c920453a1" />
@@ -132,7 +132,102 @@ if alien_count < self.previous_alien_count:
 
 <img width="301" height="306" alt="image" src="https://github.com/user-attachments/assets/556e512a-196a-4743-8f2e-f45f16cadd5e" />
 
+### Entry 7: Start Menu System Implementation
 
+**Commit:** [Add Start Menu and NumPy powered difficulty modes](https://github.com/HollyDBNU/Holly-Amelie-Space-Invaders/commit/1dd2a826c498837ddddd2f295c06701918494fb8#diff-309aee6e617234ad6c72c0981a7e37d079d849d623130d387854caab348db4b0L18-R250)
+
+**Purpose:** To introduce a functional start menu that appears before gameplay begins, allowing the player to choose a difficulty mode. 
+
+**Contains:**
+- Added `self.show_menu`, `self.buttons`, and supporting variables to enable menu display and input handling
+- Implemented `draw_start_menu()` to render:
+  - The Space Invaders title
+  - Easy / Medium / Hard buttons
+  - Instruction text
+- Added logic to record button rectangles for click detection
+- Prevented the main game from running while the menu is active by returning early in `run()` when `self.show_menu` is `True`
+
+**Testing Performed:**
+Verified the menu renders correctly on launch, including title and three selectable options. Further testing occurred once difficulty levels has been established.
+
+<img width="600" height="600" alt="start_menu_screenshot" src="https://github.com/user-attachments/assets/dd91c841-b345-462a-9808-293b5c0ed7e1" />
+
+### Entry 8: Difficulty Settings and Timer-Based Alien Firing
+
+**Commit:** [Integrate start menu, difficulty selection, and NumPy alien updates](https://github.com/HollyDBNU/Holly-Amelie-Space-Invaders/commit/1dd2a826c498837ddddd2f295c06701918494fb8#diff-309aee6e617234ad6c72c0981a7e37d079d849d623130d387854caab348db4b0L18-R250)
+
+**Purpose:** To configure game behaviour based on selected difficulty and connect this into the alien movement system and timed alien shooting mechanic.
+
+**Contains:** 
+- Added `set_difficulty(level)` to configure:
+  - `use_numpy` toggle
+  - Vertical movement patterns for Medium and Hard(sine, sine+phase)
+  - `speed_multiplier`
+  - `alien_timer_interval`
+- Automatic rebuilding of alien NumPy arrays through `create_alien_positions()` once difficulty is selected
+- Integrated timed alien firing using:
+  - `ALIENLASER = pygame.USEREVENT + 1`
+  - `pygame.time.set_timer(ALIENLASER, self.alien_timer_interval)`
+- Ensured the main loop listens for `ALIENLASER `and triggers `alien_shoot()` accordingly
+
+**Testing Performed:**
+- Raised and resolved Issue #1: [Menu buttons drawn but clicks do not register.](https://github.com/HollyDBNU/Holly-Amelie-Space-Invaders/issues/1)
+- Raised and resolved Issue #2: [Aliens stop moving left/right when NumPy movement patterns are enabled](https://github.com/HollyDBNU/Holly-Amelie-Space-Invaders/issues/2)
+- Raised and resolved Issue #16: [Vertical distortion when aliens die in Medium and Hard](https://github.com/HollyDBNU/Holly-Amelie-Space-Invaders/issues/16)
+- Raised and resolved Issue #17: [Fleet does not move down on wall collision in Medium/Hard (NumPy movement enabled)](https://github.com/HollyDBNU/Holly-Amelie-Space-Invaders/issues/17)
+- Visually confirmed that each level has a fleet in a coherent grid, and movement is expected. 
+  - Easy:
+
+![easy](https://github.com/user-attachments/assets/e171c02e-6164-4b16-b19e-8c1118b20aa6)
+
+  - Medium:
+
+![medium](https://github.com/user-attachments/assets/7a52da82-da17-43fb-9f7f-719f79f007d5)
+
+  - Hard:
+
+![hard](https://github.com/user-attachments/assets/fdb92feb-a7f4-48dd-977f-ae25df070b3c)
+
+- Confirmed that each levels speed still increases when aliens are killed using the following code:
+```py
+if alien_count < self.previous_alien_count:
+            base_speed_increase = 0.03
+            speed_increase = base_speed_increase * self.speed_multiplier
+
+            self.alien_speed = min(self.alien_speed + speed_increase, self.max_alien_speed)
+            print('Speed:', self.alien_speed, 'Alien Count:', alien_count)
+
+            if self.use_numpy:
+                self.create_alien_positions()
+```
+  - Easy:
+<img width="299" height="254" alt="image" src="https://github.com/user-attachments/assets/4fab259c-eeb8-4cf0-8f7a-a6ff78f68a74" />
+
+  - Medium:
+<img width="295" height="305" alt="image" src="https://github.com/user-attachments/assets/ddf7e2d5-dd90-4c3f-8094-e16ffbf9b65d" />
+
+  - Hard:
+<img width="294" height="256" alt="image" src="https://github.com/user-attachments/assets/2d89f7ea-c1f7-4330-af33-27b423b989d2" />
+
+
+### Entry 9: Custom Fonts and Start Screen Graphic Integration
+
+**Commit:** [Add Custom Fonts and start screen graphic
+](https://github.com/HollyDBNU/Holly-Amelie-Space-Invaders/commit/9568b5fdf8136d4c5ca23fa7d1ece5325b8772d2)
+
+**Purpose:** To enhance the presentation quality of the start menu by introducing custom typography and adding a visual graphic asset. This update supports a more polished and thematic introduction to the game, improving user experience before gameplay begins.
+
+**Contains:** 
+- Imported custom font files for the title text and animated graphic element
+- Updated `draw_start_menu()` to use the custom font
+- Added a start screen graphic element beneath the title
+- Used horizontal scrolling logic for the graphic using `inv_x1`, `inv_x2`, and `inv_speed` to create a continuous animated effect.
+
+**Testing Performed:**
+- Raised and Resolved Issue #11: [Rotating invader banner stops mid-loop on start screen](https://github.com/HollyDBNU/Holly-Amelie-Space-Invaders/issues/11) 
+- Visual confirmation of start screen displaying correctly:
+
+![Start Screen with Graphics](https://github.com/user-attachments/assets/5e974bf2-3835-4764-814b-9f9257d4da05)
 
 # **Holly Dickinson:**
 
