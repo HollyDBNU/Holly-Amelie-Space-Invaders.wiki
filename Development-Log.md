@@ -36,6 +36,23 @@
 - Alien Rendered successfully:
 <img width="607" height="638" alt="Alien Drawing" src="https://github.com/user-attachments/assets/393e3e29-f96c-4c10-ba10-904c920453a1" />
 
+### Entry 3: NumPy-Based Alien Grid Generation
+
+**Commit:** [Implement NumPy-based alien grid generation](https://github.com/HollyDBNU/Holly-Amelie-Space-Invaders/commit/fa432e9c519ec7e820bf78f698c22251134f1c52)
+
+**Purpose:** To place the aliens using a scalable, efficient system that generates the entire alien fleet automatically. Using NumPy's vectorised operations enables consistent grid formation, clean code, and the option to extend to harder levels later on.
+
+**Contains:**
+- Added an `alien_grid()` method that builds the formation of aliens using NumPy-generated coordinate arrays
+- Added vectorised calculation of alien positions, meaning there is no need for nested loops
+- Added row-based colour assignment, producing the classic layered invader appearance
+- Integrated the grid generator into game initialisation so the formation loads automatically when the game begins
+
+**Testing Performed:**
+- To test this code, the aliens were drawn to the screen in formation. Spacing and colour coding can be seen:
+
+<img width="610" height="641" alt="Alien Grid - Still" src="https://github.com/user-attachments/assets/c1a5d002-b16e-4d75-811f-2013226a2454" />
+
 
 
 # **Holly Dickinson:**
