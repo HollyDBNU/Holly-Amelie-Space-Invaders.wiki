@@ -43,6 +43,7 @@ Each entry has the following:
 - Added a Graphics/ folder to store alien sprite images
 - Added an aliens sprite group to the Game class for managing all invader instance
 - Added test code inside the Game class to spawn a red alien to confirm rendering work
+- Using Reference 1 to help support and learn Space Invaders. 
 
 **Testing Performed:** 
 - Sprites load correctly from file path.
@@ -60,6 +61,7 @@ Each entry has the following:
 - Added vectorised calculation of alien positions, meaning there is no need for nested loops
 - Added row-based colour assignment, producing the classic layered invader appearance
 - Integrated the grid generator into game initialisation so the formation loads automatically when the game begins
+- Using Reference 3 to support and advice my creation.
 
 **Testing Performed:**
 - To test this code, the aliens were drawn to the screen in formation. Spacing and colour coding can be seen:
@@ -235,6 +237,7 @@ if alien_count < self.previous_alien_count:
 - Updated `draw_start_menu()` to use the custom font
 - Added a start screen graphic element beneath the title
 - Used horizontal scrolling logic for the graphic using `inv_x1`, `inv_x2`, and `inv_speed` to create a continuous animated effect.
+- Supported by using Reference 2.
 
 **Testing Performed:**
 - Raised and Resolved Issue #11: [Rotating invader banner stops mid-loop on start screen](https://github.com/HollyDBNU/Holly-Amelie-Space-Invaders/issues/11) 
@@ -256,6 +259,16 @@ The final implementation meets the requirement by providing:
 The final implementation also goes beyond the brief by: 
 - Implementing a functional start menu
 - Incorporating difficulty scaling using NumPy functions
+
+
+#Reference list
+
+* Reference 1 -Code, C. (2021). clear code github spoace invaders - Search Videos. [online] Bing.com. Available at: https://www.bing.com/videos/search?q=clear+code+github+spoace+invaders&&view=detail&mid=5F769E8800F87FCE775F5F769E8800F87FCE775F&FORM=VRDGAR [Accessed 15 Nov. 2025].
+
+* Reference 2 - Nguyen, F. (2024). retrotech - Search - dafont.com. [online] Dafont.com. Available at: https://www.dafont.com/search.php?q=retrotech [Accessed 20 Nov. 2025].
+
+* Reference 3 - Williams, A. (2024). PyTutorial | How to Install NumPy in Python. [online] Pytutorial.com. Available at: https://pytutorial.com/how-to-install-numpy-in-python/ [Accessed 28 Nov. 2025].
+
 # **Holly Dickinson:**
 
 # Obstacle Requirement
