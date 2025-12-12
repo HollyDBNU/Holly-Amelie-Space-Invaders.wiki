@@ -11,3 +11,4 @@ Requirement 2:Implement collision detection so that invaders are destroyed when 
 Requirement 3: The four green barriers should diminish every time they are shot by both the invaders and the defender/player. Owner: Holly Dickinson
 
 All remaining aspects of the project were developed collaboratively through shared planning, discussion, and joint problem-solving, ensuring that every feature was understood, tested, and refined collectively.
+Due to having to change to a different repository nearer to the end date, their aren't regular commits that show our history. However, we have retrospectively added them and included proof within our wiki to try and support this aspect of the assessment brief.
