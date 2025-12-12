@@ -1,3 +1,19 @@
+# Planning & Preparation
+
+During the planning and preparation stage, we created a checklist to organise our workflow and ensure we covered every core requirement before moving into full production. 
+
+<img width="278" height="887" alt="image" src="https://github.com/user-attachments/assets/40699788-8729-42f3-9378-8d27fe2d5191" />
+
+
+We also set several stretch goals to guide our ambitions beyond the minimum specification. 
+
+<img width="873" height="855" alt="image" src="https://github.com/user-attachments/assets/1d5f6bc7-2ba4-4c78-ba49-740787dc73cd" />
+
+
+By establishing these goals early and planning, we were able to prioritise tasks while still having a ideas for extended features if time allowed.
+
+This planning phase helped ensure our project remained structured, achievable, and adaptable throughout development.
+
 # **Amelie Dale:**
 
 This section of the development log documents the full process of fulfilling the following requirement:
