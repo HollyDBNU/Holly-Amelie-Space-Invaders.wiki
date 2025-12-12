@@ -619,4 +619,11 @@ These live sessions allowed us to continue development smoothly despite GitHub i
 # Conclusion
 
 Although technical challenges with GitHub syncing, asset path conflicts, and environment differences disrupted our original workflow, we successfully adapted by collaborating directly through real-time calls, in person meetings and working together to build a game and help each other. 
-This ensured the final game was co-created, fully integrated, and functioning as intended.
+This ensured the final game was co-created, fully integrated, and functioning as intended. 
+
+# Self Evaluation
+
+During our final call we took the time to go through our project, ensuring we hit all criteria and tried to exceed some of them. We created an evaluation ready for our next programming and coding tasks we may get in our jobs or within University.
+
+<img width="994" height="493" alt="image" src="https://github.com/user-attachments/assets/3d3b7751-c806-4d04-93da-e6a019dcbeec" />
+
