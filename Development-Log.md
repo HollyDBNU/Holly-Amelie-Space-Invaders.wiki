@@ -453,9 +453,11 @@ To ensure stable and consistent gameplay, I introduced boundary's and a reset sy
 
 * Reference 2-> Maranan, M. (2023). How to Create a Space Invaders Game in Python - the Python Code. [online] Thepythoncode.com. Available at: https://thepythoncode.com/article/make-a-space-invader-game-in-python [Accessed 5 Dec. 2025].
 
+* Studio, E. (2022). The Monogram Font | dafont.com. [online] Dafont.com. Available at: https://www.dafont.com/the-monogram.font [Accessed 8 Dec. 2025].
+
 # Laser Requirment
 
-Entry:Laser Development and Debugging  
+Entry: Laser Development and Debugging  
 Commit: Implement Laser sprite with movement and off-screen removal
 
 Purpose:
