@@ -19,5 +19,5 @@ Despite this we have actively tried to present our project to demonstrate our ac
 * LO3: Collaborate on and manage a team project with version control
 
 
-![shoot](https://github.com/user-attachments/assets/1059cae2-8219-4b4a-887d-56a39f93f1b8)
+![left and right](https://github.com/user-attachments/assets/ed234965-e7b5-4e8d-bb12-d91d8a8214a5)
 
