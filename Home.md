@@ -12,3 +12,12 @@ Requirement 3: The four green barriers should diminish every time they are shot 
 
 All remaining aspects of the project were developed collaboratively through shared planning, discussion, and joint problem-solving, ensuring that every feature was understood, tested, and refined collectively.
 Due to having to change to a different repository nearer to the end date, their aren't regular commits that show our history. However, we have retrospectively added them and included proof within our wiki to try and support this aspect of the assessment brief.
+
+Despite this we have actively tried to present our project to demonstrate our achievement of the following module learning outcomes:
+* LO1: Define fundamental programming concepts.
+* LO2: Utilise problem-solving skills to develop a working solution to a brief.
+* LO3: Collaborate on and manage a team project with version control
+
+
+![shoot](https://github.com/user-attachments/assets/1059cae2-8219-4b4a-887d-56a39f93f1b8)
+
